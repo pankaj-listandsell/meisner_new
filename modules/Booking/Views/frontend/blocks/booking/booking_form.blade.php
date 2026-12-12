@@ -612,7 +612,8 @@
     }
 
     // Initialize the autocomplete for all three fields
-    initAutocomplete();
+    // Google Maps only loads with cookie consent ("Karten"); without it the address fields stay plain inputs.
+    if (window.google && google.maps && google.maps.places) initAutocomplete();
 });
     </script>
     @endpush

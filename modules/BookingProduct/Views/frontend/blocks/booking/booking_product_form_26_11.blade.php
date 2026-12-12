@@ -753,7 +753,8 @@
                     }
                 }
 
-                initAutocomplete();
+                // Google Maps only loads with cookie consent ("Karten"); without it the address fields stay plain inputs.
+                if (window.google && google.maps && google.maps.places) initAutocomplete();
             });
             const today = new Date().toISOString().split("T")[0]; // Get today's date in YYYY-MM-DD format
             document.getElementById("date").setAttribute("min", today);

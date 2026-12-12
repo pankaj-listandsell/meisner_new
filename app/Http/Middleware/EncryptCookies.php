@@ -12,6 +12,7 @@ class EncryptCookies extends Middleware
      * @var array
      */
     protected $except = [
-        //
+        // Plain JSON written by public/js/consent.js and read by ConsentGate.
+        'mx_consent',
     ];
 }

@@ -8,9 +8,8 @@
     @stack('preload_top')
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="google-site-verification" content="rE7dtCgRrkax4PM3voLeDf5GpGX3ZwlTGZ9WNPY807s" />
-    {{-- Preconnect only to origins used early (analytics/GTM). --}}
-    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
-    <link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
+    {{-- No preconnect to Google here: it would open a connection (visitor's IP) before cookie consent.
+         dns-prefetch only resolves the host name and contacts no Google server. --}}
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="dns-prefetch" href="https://www.google-analytics.com">
     {{-- reCAPTCHA is lazy-loaded on interaction, so use cheaper dns-prefetch instead of preconnect for its origins. --}}
@@ -61,8 +60,6 @@
         <link rel="stylesheet" href="{{ asset('assests/css/slick-theme.min.css') }}">
         <link rel="stylesheet" href="{{ asset('assests/css/toastr.min.css') }}">
     </noscript>
-    {{-- Cookie consent CSS inlined (~1KB) to drop a render-blocking request while still preventing banner flash/CLS --}}
-    <style>[class^=lcc-]{box-sizing:border-box!important;color:#111;font-size:16px;line-height:22px}[class^=lcc-]:first-child{margin-top:0}[class^=lcc-]:last-child{margin-bottom:0}[class^=lcc-][inert]{cursor:default;pointer-events:none}[class^=lcc-][inert],[class^=lcc-][inert] *{user-select:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none}.lcc-text{font-size:16px;margin:0 0 22px}.lcc-button{background:none;background-color:#111;border:1px solid #111;color:#fff;cursor:pointer;display:inline-block;font-size:inherit;margin:1px 0;outline:none;padding:6px 15px;transition:color .2s ease,background-color .2s ease,border-color .2s ease}.lcc-button:focus,.lcc-button:hover{background:#777;border-color:#777}.lcc-button.lcc-button--link{background:transparent;border-color:transparent;color:inherit;padding-left:0;padding-right:0;text-decoration:underline}.lcc-button.lcc-button--link:focus,.lcc-button.lcc-button--link:hover{background:transparent;border-color:transparent;text-decoration:none}.lcc-button.lcc-button--link+.lcc-button.lcc-button--link{margin-top:0}.lcc-label{align-items:baseline;display:flex;margin-bottom:5px}.lcc-label[for]{cursor:pointer}.lcc-label>*{margin-right:10px}input[id^=lcc-]:disabled{color:#777;cursor:default;opacity:.55}input[id^=lcc-]:disabled+span{cursor:default;opacity:.6}.lcc-backdrop{background:rgba(0,0,0,.6);bottom:0;left:0;position:fixed;right:0;top:0;transition:opacity .2s ease-in-out;z-index:10000}.lcc-modal{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25);left:50%;max-height:90%;max-width:90%;overflow:auto;padding:30px;position:fixed;top:50%;transform:translate(-50%,-50%);width:475px;z-index:10001}.lcc-modal .lcc-modal__close{background:none;border:none;color:inherit;cursor:pointer;font-size:24px;line-height:1.25;position:absolute;right:0;top:0;transition:color .2s ease;width:30px}.lcc-modal .lcc-modal__close:focus,.lcc-modal .lcc-modal__close:hover{color:#777}.lcc-modal .lcc-modal__title{font-size:22px;margin-bottom:1em}.lcc-modal .lcc-modal__section{margin-bottom:20px}.lcc-modal .lcc-modal__actions{margin-top:30px}.lcc-modal .lcc-modal__actions>*{display:block;margin-top:8px}.lcc-modal.lcc-modal--settings{z-index:10002}.lcc-u-sr-only{clip:rect(0,0,0,0);border:0;height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px}.lcc-u-text-center{text-align:center!important}</style>
     @stack('css')
 
     <script>
@@ -143,33 +140,50 @@
             ],
         };
     </script>
-    <!-- Google tag (gtag.js) and GTM -->
+    <!-- Google tag (gtag.js) and GTM: loaded only after cookie consent (public/js/consent.js fires "mx:consent").
+         Statistik -> GA4, Werbemessung -> GTM. Google Consent Mode v2 starts fully denied. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-CE5K549911');
+      gtag('consent', 'default', {
+        analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+      });
 
-      function loadAnalytics() {
-        if (window.__analyticsLoaded) return;
-        window.__analyticsLoaded = true;
-        var s1 = document.createElement('script');
-        s1.async = true;
-        s1.src = 'https://www.googletagmanager.com/gtag/js?id=G-CE5K549911';
-        document.head.appendChild(s1);
-
-        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-        })(window,document,'script','dataLayer','GTM-KCMDMSP9');
-      }
-
-      if ('requestIdleCallback' in window) {
-        requestIdleCallback(loadAnalytics, { timeout: 2000 });
-      } else {
-        window.addEventListener('load', loadAnalytics);
-      }
+      (function () {
+        function whenIdle(fn) {
+          if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: 2000 }); else setTimeout(fn, 0);
+        }
+        function loadGa() {
+          if (window.__gaLoaded) return;
+          window.__gaLoaded = true;
+          gtag('js', new Date());
+          gtag('config', 'G-CE5K549911');
+          var s1 = document.createElement('script');
+          s1.async = true;
+          s1.src = 'https://www.googletagmanager.com/gtag/js?id=G-CE5K549911';
+          document.head.appendChild(s1);
+        }
+        function loadGtm() {
+          if (window.__gtmLoaded) return;
+          window.__gtmLoaded = true;
+          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+          })(window,document,'script','dataLayer','GTM-KCMDMSP9');
+        }
+        document.addEventListener('mx:consent', function (e) {
+          var c = e.detail || {};
+          gtag('consent', 'update', {
+            analytics_storage: c.statistics ? 'granted' : 'denied',
+            ad_storage: c.marketing ? 'granted' : 'denied',
+            ad_user_data: c.marketing ? 'granted' : 'denied',
+            ad_personalization: c.marketing ? 'granted' : 'denied'
+          });
+          if (c.statistics) whenIdle(loadGa);
+          if (c.marketing) whenIdle(loadGtm);
+        });
+      })();
     </script>
     <!-- End Google Tag Manager -->
  <?php 
@@ -453,10 +467,7 @@ if (!empty($row->id)) {
 }
 ?>
 <body class="page-id-{{ $row_id }}">
-    <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KCMDMSP9"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+    {{-- GTM <noscript> pixel removed: it would track without consent (no JS = no consent possible). --}}
     @if(!is_api())
         @include('Layout::parts.topbar')
         @include('Layout::parts.header')
@@ -479,7 +490,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             });
         }
     }
-    (function () {
+    // reCAPTCHA (Spamschutz) loads only with consent: armed by the "mx:consent" event from public/js/consent.js.
+    document.addEventListener('mx:consent', function (ev) {
+        if (!ev.detail || !ev.detail.recaptcha || window.__recaptchaArmed) return;
+        window.__recaptchaArmed = true;
         var loaded = false;
         function loadRecaptcha() {
             if (loaded) return;
@@ -494,11 +508,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             });
         }
         var events = ['scroll', 'mousemove', 'touchstart', 'keydown', 'click'];
+        // Consent just given (not restored from the cookie): the visitor is on the page, load now.
+        if (!ev.detail.initial) { loadRecaptcha(); return; }
         events.forEach(function (e) {
             window.addEventListener(e, loadRecaptcha, { passive: true });
         });
         setTimeout(loadRecaptcha, 4000);
-    })();
+    });
 </script>
 <script src="{{ asset('assests/js/slick.min.js') }}" defer></script>
 {{-- Cache-busted on file modification time: script.js was previously served with no query

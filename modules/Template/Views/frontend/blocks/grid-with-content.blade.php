@@ -45,12 +45,15 @@
                         var vimeo_wrapper_{{ $index }} = document.getElementById('vimeo-video-{{ $index }}');
                         var vimeo_video_id_{{ $index }} = vimeo_wrapper_{{ $index }}.getAttribute('data-id');
                         var iframe_{{ $index }} = document.createElement('iframe');
-                        iframe_{{ $index }}.setAttribute('src', 'https://player.vimeo.com/video/'+vimeo_video_id_{{ $index }}+'?badge=0&amp;autopause=0');
+                        // Loaded by public/js/consent.js only with consent for "Videos (Vimeo)".
+                        iframe_{{ $index }}.setAttribute('data-mx-consent', 'video');
+                        iframe_{{ $index }}.setAttribute('data-mx-src', 'https://player.vimeo.com/video/'+vimeo_video_id_{{ $index }}+'?badge=0&autopause=0');
                         iframe_{{ $index }}.setAttribute('width', '100%');
                         //iframe_{{ $index }}.setAttribute('height', '450');
                         iframe_{{ $index }}.setAttribute('allowfullscreen', 'allowfullscreen');
                         iframe_{{ $index }}.setAttribute('frameborder', '0');
                         vimeo_wrapper_{{ $index }}.appendChild(iframe_{{ $index }});
+                        if (window.mxConsent) window.mxConsent.refresh();
                     });
                 @endif
             @endforeach
