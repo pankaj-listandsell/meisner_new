@@ -1233,3 +1233,126 @@ ul.svc-sec.devide-list {
     padding: 12px 4px;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   City page: heading level switch (block option "Title heading level")
+   ---------------------------------------------------------------------------
+   Some content plans put the page H1 on the first section and make the banner
+   title an H2. The tags change, the look must not. */
+
+/* Banner title as H2 - same look as `.service-banner h1` above. */
+.service-banner .banner-heading {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: left;
+  color: #fff;
+  padding-bottom: 15px;
+}
+@media only screen and (max-width: 1050px) {
+  .service-banner .banner-heading { font-size: 30px; line-height: 36.05px; }
+}
+/* general.css forces every h2 to 24px!important below 768px; a more specific
+   !important keeps the banner at its own size, like the H1 it replaces. */
+@media (max-width: 767px) {
+  .service-banner h2.banner-heading { font-size: 30px !important; }
+}
+@media only screen and (max-width: 450px) {
+  .service-banner h2.banner-heading { font-size: 26px !important; line-height: 37.05px; }
+}
+
+/* Section title as H1 - same look as the section H2s (global h2 rules). */
+.city-heading-h1 {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding-bottom: 15px;
+}
+@media only screen and (max-width: 1050px) {
+  .city-heading-h1 { font-size: 29px; }
+}
+@media (max-width: 767px) {
+  .city-heading-h1 { font-size: 24px !important; }
+}
+
+/* ---------------------------------------------------------------------------
+   City page: image fits its text (wrapper class "img-fit")
+   ---------------------------------------------------------------------------
+   Opt-in per block via "Wrapper Class". The section image takes the height of
+   the text column beside it and is cropped (object-fit), never stretched, so
+   square or portrait photos line up with the text like the landscape ones on
+   the older city pages. Below 768px the columns stack and the image keeps a
+   4:3 frame. */
+@media (min-width: 768px) {
+  .service-section1.img-fit .row > .col-lg-6:first-child,
+  .service-section7.img-fit .row > .mt-b,
+  .location-section2.img-fit .row > .sec6-img2 {
+    position: relative;
+    min-height: 300px;
+  }
+  .service-section1.img-fit .row > .col-lg-6:first-child > img,
+  .service-section7.img-fit .row > .mt-b > img,
+  .location-section2.img-fit .row > .sec6-img2 > img {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 15px;
+    width: calc(100% - 30px);
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  /* This column has 30px right padding (see .service-section1 above). */
+  .service-section1.img-fit .row > .col-lg-6:first-child > img {
+    width: calc(100% - 45px);
+  }
+  /* The image column of this block has a 20px top margin; start level with the text. */
+  .service-section7.img-fit .row > .mt-b { margin-top: 0; }
+}
+@media (max-width: 767px) {
+  .service-section1.img-fit .row > .col-lg-6:first-child > img,
+  .service-section7.img-fit .mt-b > img,
+  .location-section2.img-fit .sec6-img2 > img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Logos Slider section
+   --------------------------------------------------------------------------- */
+.logos-slider-section { padding: 60px 0; }
+.logos-slider-section h2 { text-align: center; padding-bottom: 25px; }
+/* One clipped row until slick starts, so the page does not jump. */
+.logos-slider:not(.slick-initialized) { display: flex; overflow: hidden; }
+.logos-slider:not(.slick-initialized) .logos-slide { flex: 0 0 200px; }
+.logos-slide { padding: 8px 10px; }
+.logos-card,
+.logos-card:hover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 110px;
+  padding: 15px 20px;
+  background: #fff;
+  border: 1px solid #e6e8ec;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
+  color: #2A343F;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.logos-card img { width: 100%; max-width: 140px; height: 48px; object-fit: contain; }
+.logos-card.has-name { padding: 15px 8px; font-size: 13px; }
+.logos-card.has-name img { width: 26px; height: 26px; flex-shrink: 0; }
+@media (max-width: 767px) {
+  .logos-slider-section { padding: 40px 0; }
+  .logos-slide { padding: 8px 6px; }
+  .logos-card { height: 95px; padding: 12px; }
+}

@@ -385,6 +385,14 @@ $(".before-after-slider #slider").on("input change", (e)=>{
         { breakpoint: 900,  settings: { slidesToShow: 2, slidesToScroll: 1 } },
         { breakpoint: 550,  settings: { slidesToShow: 2, slidesToScroll: 1 } }
       ]
+    } },
+    { sel: ".logos-slider", opts: {
+      infinite: true, autoplay: true, arrows: false, slidesToShow: 6, slidesToScroll: 1, autoplaySpeed: 3000,
+      responsive: [
+        { breakpoint: 1200, settings: { slidesToShow: 5 } },
+        { breakpoint: 992,  settings: { slidesToShow: 3 } },
+        { breakpoint: 576,  settings: { slidesToShow: 2 } }
+      ]
     } }
   ];
 

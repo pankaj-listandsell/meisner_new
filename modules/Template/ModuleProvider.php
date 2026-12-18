@@ -52,6 +52,7 @@ class ModuleProvider extends ModuleServiceProvider
             //home page section
             'home_banner'=>"\\Modules\\Template\\Blocks\\HomeSection\\HomeBanner",
             'krown_from'=>"\\Modules\\Template\\Blocks\\HomeSection\\KnownFrom",
+            'logos_slider'=>"\\Modules\\Template\\Blocks\\HomeSection\\LogosSlider",
             'clearance_berlin'=>"\\Modules\\Template\\Blocks\\HomeSection\\ClearanceBerlin",
             'before_after_slider'=>"\\Modules\\Template\\Blocks\\HomeSection\\BeforeAfterSlider",
             'home_services'=>"\\Modules\\Template\\Blocks\\HomeSection\\HomeServices",

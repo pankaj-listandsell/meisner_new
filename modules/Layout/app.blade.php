@@ -177,8 +177,8 @@
         $row_id = $row->id;
  ?>
    <script type="application/ld+json">
-    @verbatim
-    {
+@verbatim
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -217,8 +217,8 @@
       },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": 52.5876,
-        "longitude": 13.3628
+        "latitude": 52.5801472,
+        "longitude": 13.3441941
       },
       "openingHoursSpecification": [
         {
@@ -261,9 +261,15 @@
       ],
       "hasMap": "https://maps.app.goo.gl/PviBm5i3W8U2hQzm9",
       "sameAs": [
-        "https://maps.app.goo.gl/PviBm5i3W8U2hQzm9",
         "https://www.linkedin.com/company/meissner-entruempelung/",
-        "https://www.instagram.com/meissner.ent/"
+        "https://www.instagram.com/meissner.ent/",
+        "https://www.provenexpert.com/de-de/meissner-entruempelung/",
+        "https://www.bbfc-cloud.de/de/public/companies/meissner-entruempelung-wohnungsaufloesung-entsorgung",
+        "https://www.haustechnikverzeichnis.de/firma/meissner-entruempelung.1",
+        "https://www.gelbeseiten.de/gsbiz/ae1f2830-0463-4b3e-935c-f8d9865bd553",
+        "https://www.ratedo.de/profil/meissner-entruempelung",
+        "https://www.werkenntdenbesten.de/e/112443215/umzugsunternehmen/berlin/meissner-entruempelung-bewertungen.html",
+        "https://umzugsprofifinder.de/firma/meissner-entrumpelung-wohnungsauflosung-entsorgung-2"
       ]
     },
     {
@@ -436,12 +442,100 @@
           }
         ]
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://meissner-entruempelung.de/#faq",
+      "url": "https://meissner-entruempelung.de/",
+      "inLanguage": "de-DE",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was kostet eine Entrümpelung in Berlin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die Kosten liegen je nach Umfang zwischen ca. 150 € und 3.300 €. Eine Garagenentrümpelung kostet ca. 150–450 €, eine Kellerentrümpelung ca. 200–500 € und eine komplette Wohnungsauflösung ca. 1.200–2.500 €. Den verbindlichen Festpreis erhalten Sie nach unserer kostenlosen Besichtigung. Alle Preise finden Sie in unserer Preistabelle oben."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie lange dauert eine Entrümpelung?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Der Zeitaufwand einer Entrümpelung variiert je nach Umfang des Auftrags. Die Entrümpelung einer Wohnung kann innerhalb eines Tages abgeschlossen werden, während ein umfangreicheres Projekt wie eine Firmenauflösung mehrere Tage in Anspruch nehmen kann. Unser Team arbeitet jedoch stets effizient und zuverlässig, um den Prozess so schnell wie möglich abzuschließen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Muss ich bei der Entrümpelung anwesend sein?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein, Sie müssen nicht anwesend sein. Am Tag der Entrümpelung gewähren Sie uns lediglich Zutritt zu Ihren Räumlichkeiten und wir erledigen den Rest. Sie können sich darauf verlassen, dass Ihr Eigentum in guten Händen ist und die Arbeiten sorgfältig und diskret durchgeführt werden. Außerdem informieren wir Sie telefonisch über die Fertigstellung."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist der Unterschied zwischen einer Entrümpelung und einer Haushaltsauflösung in Berlin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bei einer Wohnungsentrümpelung in Berlin wird der komplette Hausrat restlos entsorgt. Es erfolgt keine weitere Begutachtung. Bei einer Haushaltsauflösung hingegen werden verwertbare Gegenstände aussortiert und angerechnet, verkauft, verschenkt oder gespendet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Benötige ich für eine Entrümpelung eine Genehmigung?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In der Regel benötigen Sie keine Genehmigung für eine Entrümpelung. Sollte Sperrmüll auf öffentlichem Grund abgestellt oder Container aufgestellt werden müssen, können behördliche Genehmigungen erforderlich sein. Wir beraten Sie in solchen Fällen umfassend und kümmern uns, wenn gewünscht, um die Beantragung der notwendigen Genehmigungen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welche Gegenstände können Sie bei der Entrümpelung entfernen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wir entfernen Möbel, Elektrogeräte, Hausrat, Teppiche, Gartenabfälle, Bauschutt und mehr. Auch größere Gegenstände wie Küchen oder Heizkörper sind kein Problem. Bei gefährlichen Stoffen wie Chemikalien oder Asbest bieten wir Lösungen oder arbeiten mit Spezialfirmen zusammen. Kontaktieren Sie uns bezüglich individueller Gegenstände – wir finden eine passende Lösung."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bieten Sie Entrümpelungen von Messie-Wohnungen an?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, wir haben Erfahrung in der Entrümpelung von Messie-Wohnungen. Unser Team arbeitet diskret und mit Einfühlungsvermögen, um diese sensiblen Fälle professionell zu bewältigen. Dabei reinigen wir nicht nur gründlich, sondern entsorgen alle Gegenstände fachgerecht und hygienisch, damit die Wohnung in einen ordentlichen Zustand zurückgeführt werden kann."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie kurzfristig kann ich einen Termin zur Entrümpelung in Berlin vereinbaren?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wir bieten flexible Terminvereinbarungen und können Ihr Vorhaben oft innerhalb weniger Tage realisieren. Unsere Kapazitäten erlauben uns, auf kurzfristige Anfragen zu reagieren. Melden Sie sich telefonisch oder schriftlich bei uns und schildern Sie uns Ihre Anforderungen. Wir sorgen für eine schnelle Abwicklung – auch bei dringendem Bedarf."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was passiert mit brauchbaren Gegenständen nach der Entrümpelung?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Brauchbare Gegenstände spenden wir gerne an soziale Einrichtungen oder vermitteln diese weiter. Alternativ verkaufen wir Utensilien und rechnen Ihnen den Wert entsprechend an. Sie entscheiden, was mit den Gegenständen passiert und wir setzen Ihre Wünsche um – transparent, nachhaltig und effizient für einen verantwortungsvollen Umgang."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bieten Sie auch Entrümpelungen am Wochenende an?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Unser Service steht Ihnen von Montag bis Freitag zwischen 8 und 19 Uhr zur Verfügung. An Wochenenden haben wir geschlossen, bieten jedoch in Ausnahmefällen nach vorheriger Absprache individuelle Lösungen an. Kontaktieren Sie uns frühzeitig, um eine passende Terminvereinbarung während unserer Öffnungszeiten zu treffen."
+          }
+        }
+      ]
     }
   ]
 }
+@endverbatim
+</script>
 
-    @endverbatim
-   </script>
     <?php
     }
  ?>
