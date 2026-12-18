@@ -6,6 +6,8 @@
             <div class="col-lg-6 col-md-6 col-sm-12 ">
                 <!--<img alt="#" title="#" src="/assests/img/our-process.webp">-->
                 <div class="sec-7-img">
+                    {{-- The video file is served by Vimeo, so ConsentGate blocks it until the visitor accepts "Videos (Vimeo)";
+                         until then public/js/consent.js shows a notice box with an "aktivieren" button in its place. --}}
                     <video class="lazy-video" muted loop playsinline width="675" height="587" preload="none" data-src="{{$video_url}}">
                         Your browser does not support the video tag.
                     </video>

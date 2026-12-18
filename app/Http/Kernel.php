@@ -25,8 +25,11 @@ class Kernel extends HttpKernel
         \App\Http\Middleware\TrimStrings::class,
         \Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull::class,
         \App\Http\Middleware\TrustProxies::class,
-        \Statikbe\CookieConsent\CookieConsentMiddleware::class,
         \App\Http\Middleware\CompressResponse::class,
+        // Cookie consent banner + blocking of third-party embeds. Listed after CompressResponse so it
+        // works on the response before it is gzipped (the old Statikbe middleware sat before it and so
+        // never found </body> in the compressed output).
+        \App\Http\Middleware\ConsentGate::class,
     ];
 
     /**
