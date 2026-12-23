@@ -1356,3 +1356,52 @@ ul.svc-sec.devide-list {
   .logos-slide { padding: 8px 6px; }
   .logos-card { height: 95px; padding: 12px; }
 }
+@media (max-width: 640px) {
+  .table-hm.custom-create,
+  .table-hm.custom-create tbody,
+  .table-hm.custom-create tr,
+  .table-hm.custom-create td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* hide header row (labels are added per cell instead) */
+  .table-hm.custom-create tr:first-child {
+    display: none;
+  }
+
+  .table-hm.custom-create tr {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .table-hm.custom-create td {
+    border-bottom: 1px solid #eee;
+    padding: 10px 14px;
+  }
+  .table-hm.custom-create td:last-child {
+    border-bottom: none;
+  }
+
+  /* row title */
+  .table-hm.custom-create td:first-child {
+    background: #f5f5f5;
+  }
+
+  /* column labels */
+  .table-hm.custom-create td:nth-child(2)::before,
+  .table-hm.custom-create td:nth-child(3)::before {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.75em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #888;
+  }
+  .table-hm.custom-create td:nth-child(2)::before { content: "BSR"; }
+  .table-hm.custom-create td:nth-child(3)::before { content: "Meissner"; }
+}
