@@ -17,6 +17,10 @@
     RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\s/+index\.php/*(\?[^\s]*)?\s [NC]
     RewriteRule ^ / [L,R=301]
 
+    # Collapse multiple slashes (e.g. /renovierung-berlin///// -> /renovierung-berlin/)
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\s([^?\s]*?)//+([^?\s]*)
+    RewriteRule ^ %1/%2 [R=301,L,NE]
+
     # Redirect Trailing Slashes If Not A Folder...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
