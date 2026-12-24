@@ -38,7 +38,6 @@ yarn-error.log
 /resources/admin/scss/css
 /resources/views/shortcodes
 /storage/installed
-composer.lock
 /storage/bc.php
 /note.json
 *.zip
