@@ -8,7 +8,7 @@
 }
 
 .top-text {
-font-family: Montserrat;
+font-family: 'Montserrat','Montserrat Fallback',sans-serif;
 font-size: 20px;
 font-weight: 700;
 line-height: 24.38px;
@@ -43,10 +43,10 @@ display: inline-block;
   background-color:#00000033;
 }
 
-.leistungen-banner p{font-family: Montserrat;font-size: 17px;font-weight: 600;line-height: 10.26px;text-align: center;color: #fff;}
+.leistungen-banner p{font-family: 'Montserrat','Montserrat Fallback',sans-serif;font-size: 17px;font-weight: 600;line-height: 10.26px;text-align: center;color: #fff;}
 
 .leistungen-banner .banner-heading{
-  font-family: Montserrat;
+  font-family: 'Montserrat','Montserrat Fallback',sans-serif;
 font-size: 75px;
 font-weight: 700;
 line-height: 91.43px;
@@ -84,7 +84,7 @@ color: #fff;
 }
 
 .leistungen-box h4{
-font-family: Montserrat;
+font-family: 'Montserrat','Montserrat Fallback',sans-serif;
 font-size: 18px;
 font-weight: 700;
 line-height: 24.38px;
@@ -167,7 +167,7 @@ color: #fff;
 }
 
 .call-icon{width:83px; height:82px;border-radius:5px;background: #CFDE29;display: flex;justify-content: center;align-items: center;margin-right:11px;}
-.s3-2 span{font-family: Montserrat;font-size: 23px;font-weight: 700;line-height: 23.26px;text-align: left;color: #fff;}
+.s3-2 span{font-family: 'Montserrat','Montserrat Fallback',sans-serif;font-size: 23px;font-weight: 700;line-height: 23.26px;text-align: left;color: #fff;}
 
 .s3-2 .phone_no{font-size: 49px;font-weight: 700;line-height: 67.05px;text-align: left;color: #CFDE29;}
 
@@ -204,7 +204,7 @@ align-items: center;
   .leistungen-section6 .cta-btn-n {border-radius:5px;background-color: #2A343F;border: none;color:#fff;text-decoration:none;padding:15px 30px;font-size: 20px;line-height:21.94px;}
 
 .leistungen-section6 .cta-btn-n a{
-  font-family: Montserrat;
+  font-family: 'Montserrat','Montserrat Fallback',sans-serif;
 font-size: 18px;
 font-weight: 500;
 line-height: 21.94px;
@@ -239,7 +239,7 @@ text-decoration: none;
   
   .accordion .accordion-item .accordion-item-header {display: flex;align-items: center;justify-content: space-between; cursor: pointer;}
   
-  .accordion .accordion-item .accordion-item-header .accordion-item-header-title {font-family: Montserrat;font-size: 20px;font-weight: 700;line-height: 24.38px;text-align: left;}
+  .accordion .accordion-item .accordion-item-header .accordion-item-header-title {font-family: 'Montserrat','Montserrat Fallback',sans-serif;font-size: 20px;font-weight: 700;line-height: 24.38px;text-align: left;}
   
   .accordion .accordion-item .accordion-item-header .accordion-item-header-icon {
   transition: var(--transition);
@@ -430,9 +430,9 @@ padding: 0 13px;
 width: 76%;
 }
 
-.count-box span{font-family: Montserrat;font-size: 44px;font-weight: 700;line-height: 49.05px;text-align: left;color: #2A343F;}
+.count-box span{font-family: 'Montserrat','Montserrat Fallback',sans-serif;font-size: 44px;font-weight: 700;line-height: 49.05px;text-align: left;color: #2A343F;}
 
-.count-box p{font-family: Montserrat;font-size: 16px;font-weight: 600;line-height: 20.26px;text-align: left;color: #2A343F;}
+.count-box p{font-family: 'Montserrat','Montserrat Fallback',sans-serif;font-size: 16px;font-weight: 600;line-height: 20.26px;text-align: left;color: #2A343F;}
 
 .location-section2{
 padding-top: 5rem;
@@ -448,7 +448,7 @@ background: linear-gradient(180deg, rgba(246, 246, 246, 0) 7.26%, rgba(39, 39, 3
 width: 202px;
   height: 60px;
   border-radius: 5px;
-  font-family: Montserrat;
+  font-family: 'Montserrat','Montserrat Fallback',sans-serif;
   font-size: 18px;
   font-weight: 500;
   line-height: 21.94px;
@@ -484,7 +484,7 @@ padding-top: 65px;
   border-radius: 5px;
   border: 1px solid #E3DADA;
   background: #F8F8F8;
-  font-family: 'Montserrat';
+  font-family: 'Montserrat','Montserrat Fallback',sans-serif;
   font-size: 16px;
   padding-left: 57px;
 }
@@ -496,7 +496,7 @@ padding-top: 65px;
   border:none;
   background: #2A343F;
   color:#fff;
-  font-family: Montserrat;
+  font-family: 'Montserrat','Montserrat Fallback',sans-serif;
   font-size: 18px;
   font-weight: 500;
   line-height: 21.94px;
@@ -519,7 +519,7 @@ padding-top: 65px;
 }
 
 .location-section3 ul li a{
-  font-family: Montserrat;
+  font-family: 'Montserrat','Montserrat Fallback',sans-serif;
   font-size: 16px;
   font-weight: 600;
   line-height: 43.26px;
@@ -546,7 +546,7 @@ padding-top: 65px;
 }
 
 .location-section2 input ::placeholder{
-  font-family: Montserrat;
+  font-family: 'Montserrat','Montserrat Fallback',sans-serif;
 font-size: 18px;
 font-weight: 400;
 line-height: 21.94px;
@@ -597,7 +597,7 @@ border-radius:5px;
 background: #2A343F;
 color:#fff;
 border:none;
-font-family: Montserrat;
+font-family: 'Montserrat','Montserrat Fallback',sans-serif;
 font-size: 18px;
 font-weight: 600;
 line-height: 21.94px;
@@ -605,7 +605,7 @@ line-height: 21.94px;
 }
 
 .k-form input::placeholder,.k-form textarea::placeholder{
-  font-family: Montserrat;
+  font-family: 'Montserrat','Montserrat Fallback',sans-serif;
 font-size: 16px;
 font-weight: 500;
 line-height: 19.5px;
@@ -626,10 +626,10 @@ text-align: left;
   list-style:none;
   
 }
-.k-info ul li{font-family: Montserrat;font-size: 22px;font-weight: 500;line-height: 29.26px;text-align: left;padding-bottom: 25px;display: flex;align-items: center;}
+.k-info ul li{font-family: 'Montserrat','Montserrat Fallback',sans-serif;font-size: 22px;font-weight: 500;line-height: 29.26px;text-align: left;padding-bottom: 25px;display: flex;align-items: center;}
 
 .k-info h4{
-  font-family: Montserrat;
+  font-family: 'Montserrat','Montserrat Fallback',sans-serif;
   font-size: 35px;
   font-weight: 700;
   line-height: 54.67px;
@@ -646,7 +646,7 @@ text-align: left;
   padding: 18px 27%;
   font-size: 18px;
   line-height: 70px;
-  font-family: Montserrat;
+  font-family: 'Montserrat','Montserrat Fallback',sans-serif;
   position: relative;
   z-index: 5;
   width: 100% !important;
@@ -681,7 +681,7 @@ text-align: left;
   background: #2A343F;
   color: #fff;
   border: none;
-  font-family: Montserrat;
+  font-family: 'Montserrat','Montserrat Fallback',sans-serif;
   font-size: 18px;
   font-weight: 600;
   line-height: 21.94px;
@@ -713,7 +713,7 @@ text-align: left;
   
   .accordion .accordion-item .accordion-item-header {display: flex;align-items: center;justify-content: space-between; cursor: pointer;}
   
-  .accordion .accordion-item .accordion-item-header .accordion-item-header-title {font-family: Montserrat;font-size: 20px;font-weight: 700;line-height: 24.38px;text-align: left;}
+  .accordion .accordion-item .accordion-item-header .accordion-item-header-title {font-family: 'Montserrat','Montserrat Fallback',sans-serif;font-size: 20px;font-weight: 700;line-height: 24.38px;text-align: left;}
   
   .accordion .accordion-item .accordion-item-header .accordion-item-header-icon {
   transition: var(--transition);
@@ -798,7 +798,7 @@ div#city-suggestions {
   display: none;
   box-shadow: rgb(0 0 0 / 24%) 0px 3px 6px -2px;
   width: 100%;
-  font-family: 'Montserrat';
+  font-family: 'Montserrat','Montserrat Fallback',sans-serif;
   font-weight: 500;
 }
 
@@ -1173,7 +1173,7 @@ body.page-id-118 ul {
 }
 
 .k-info ul li {
-  font-family: Montserrat;
+  font-family: 'Montserrat','Montserrat Fallback',sans-serif;
   font-size: 19px;
   font-weight: 500;
   line-height: 29.26px;
@@ -1457,7 +1457,7 @@ div#city-suggestions {
   }
 
    .leistungen-banner p {
-    font-family: Montserrat;
+    font-family: 'Montserrat','Montserrat Fallback',sans-serif;
     font-size: 17px;
     font-weight: 600;
     line-height: 10.26px;
@@ -1496,7 +1496,7 @@ div#city-suggestions {
     line-height: 37.05px;}
 
     .count-box span {
-      font-family: Montserrat;
+      font-family: 'Montserrat','Montserrat Fallback',sans-serif;
       font-size: 26px;
       font-weight: 700;
       line-height: 25.05px;
@@ -1681,7 +1681,7 @@ table.table-hm {
   border-radius: 50%;
   background: #CFDE29;
   color: #2A343F;
-  font-family: Montserrat;
+  font-family: 'Montserrat','Montserrat Fallback',sans-serif;
   font-size: 30px;
   font-weight: 700;
   line-height: 70px;
@@ -1826,7 +1826,7 @@ table.table-hm {
 }
 
 .location-section2 .about-badges-intro h3 {
-  font-family: Montserrat;
+  font-family: 'Montserrat','Montserrat Fallback',sans-serif;
   font-size: 26px;
   font-weight: 700;
   line-height: 32px;
@@ -1955,7 +1955,7 @@ table.table-hm {
 
 .service-cta-section h2 {
   max-width: 900px;
-  font-family: Montserrat;
+  font-family: 'Montserrat','Montserrat Fallback',sans-serif;
   font-size: 38px;
   font-weight: 700;
   line-height: 1.25;
@@ -2003,7 +2003,7 @@ table.table-hm {
   border: 2px solid #2A343F;
   background-color: #2A343F;
   color: #FFFFFF;
-  font-family: Montserrat;
+  font-family: 'Montserrat','Montserrat Fallback',sans-serif;
   font-size: 18px;
   font-weight: 600;
   line-height: 1.2;
@@ -2091,7 +2091,7 @@ table.table-hm {
 
 .service-two-column .two-column-item h3,
 .service-two-column .two-column-item h4 {
-  font-family: Montserrat;
+  font-family: 'Montserrat','Montserrat Fallback',sans-serif;
   font-size: 20px;
   font-weight: 600;
   line-height: 26px;
@@ -2160,7 +2160,7 @@ table.table-hm {
 .service-two-column a.twocol-readmore-btn {
   display: inline-block;
   margin-top: 18px;
-  font-family: Montserrat;
+  font-family: 'Montserrat','Montserrat Fallback',sans-serif;
   font-size: 18px;
   font-weight: 700;
   color: #2A343F;
